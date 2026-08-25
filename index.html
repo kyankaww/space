@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>still here.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Literata:ital,wght@0,300;0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    /* ============================================================
+     CONFIG — the only two things you should ever need to change.
+     ============================================================ */
+    /* Also mirrored in <script> below as siteConfig — see there. */
+
+    :root {
+      --paper: #FAF6F0;
+      --paper-2: #F3EEE5;
+      --ink: #2B2823;
+      --ink-soft: #55504A;
+      --ink-faint: #8C8377;
+      --line: rgba(43, 40, 35, 0.10);
+      --accent: #6B7A8F;
+      /* dusty blue-gray — quiet, not romantic-red */
+      --accent-warm: #B99A6B;
+      /* muted gold, used very sparingly */
+      --shadow: 0 1px 2px rgba(43, 40, 35, 0.04), 0 8px 24px -12px rgba(43, 40, 35, 0.12);
+      --radius: 18px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Literata', Georgia, serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* subtle grain */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1000;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      mix-blend-mode: multiply;
+    }
+
+    .wrap {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: calc(56px + var(--safe-top)) 24px calc(80px + var(--safe-bottom));
+    }
+
+    section {
+      position: relative;
+    }
+
+    .eyebrow {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+    }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      padding-bottom: 44px;
+      opacity: 0;
+      transform: translateY(10px);
+      animation: rise 700ms ease forwards;
+    }
+
+    .brand {
+      font-family: 'Fraunces', serif;
+      font-weight: 500;
+      font-style: italic;
+      font-size: 15px;
+      letter-spacing: 0.02em;
+      color: var(--ink-soft);
+      margin: 0 0 30px;
+    }
+
+    .day-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+      margin: 0 0 10px;
+    }
+
+    .day-title {
+      font-family: 'Fraunces', serif;
+      font-weight: 400;
+      font-size: clamp(40px, 12vw, 56px);
+      line-height: 1;
+      margin: 0 0 26px;
+      letter-spacing: -0.01em;
+    }
+
+    .timer {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: clamp(28px, 8vw, 36px);
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      margin: 0 0 8px;
+    }
+
+    .timer .sep {
+      display: inline-block;
+      animation: breathe 3.2s ease-in-out infinite;
+    }
+
+    .timer-since {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      color: var(--ink-faint);
+      margin: 0 0 40px;
+    }
+
+    .hero-line {
+      font-size: 19px;
+      line-height: 1.55;
+      color: var(--ink-soft);
+      margin: 0 0 6px;
+      max-width: 32ch;
+    }
+
+    .hero-line.warm {
+      color: var(--ink);
+    }
+
+    .scroll-hint {
+      margin-top: 40px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--ink-faint);
+    }
+
+    /* ---------- CARD SECTIONS ---------- */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--line);
+      margin: 0;
+    }
+
+    .card {
+      background: var(--paper-2);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 30px 26px;
+      margin: 28px 0;
+      opacity: 0;
+      transform: translateY(14px);
+    }
+
+    .card.in {
+      animation: rise 650ms ease forwards;
+    }
+
+    .card h2 {
+      font-family: 'Fraunces', serif;
+      font-weight: 400;
+      font-style: italic;
+      font-size: 20px;
+      margin: 0 0 4px;
+      color: var(--ink);
+    }
+
+    .card .sub {
+      font-size: 13px;
+      color: var(--ink-faint);
+      margin: 0 0 20px;
+      line-height: 1.5;
+      font-family: 'Literata', serif;
+    }
+
+    /* today */
+    .today-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .today-list li {
+      font-size: 16px;
+      color: var(--ink-soft);
+    }
+
+    .today-free {
+      font-size: 17px;
+      line-height: 1.7;
+      color: var(--ink-soft);
+    }
+
+    /* journal / miss-you body text */
+    .journal-text,
+    .missyou-text {
+      font-size: 17px;
+      line-height: 1.75;
+      color: var(--ink);
+      white-space: pre-line;
+    }
+
+    /* how i'm doing */
+    .status-grid {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      color: var(--ink-soft);
+    }
+
+    .status-row span:first-child {
+      color: var(--ink-faint);
+    }
+
+    .status-row span:last-child {
+      color: var(--ink);
+      text-align: right;
+    }
+
+    /* little things */
+    .little-item+.little-item {
+      margin-top: 22px;
+      padding-top: 22px;
+      border-top: 1px dashed var(--line);
+    }
+
+    .little-date {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: var(--accent-warm);
+      letter-spacing: 0.06em;
+      margin: 0 0 6px;
+    }
+
+    .little-text {
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--ink-soft);
+    }
+
+    /* ---------- ENDING (Day 14) ---------- */
+    .ending {
+      padding-top: 8px;
+    }
+
+    .ending-body {
+      font-size: 18px;
+      line-height: 1.85;
+      color: var(--ink);
+      white-space: pre-line;
+      margin-bottom: 34px;
+    }
+
+    .ending-still {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-size: 22px;
+      line-height: 1.7;
+      color: var(--ink-soft);
+      white-space: pre-line;
+      margin-bottom: 44px;
+    }
+
+    .reveal-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: none;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 13px 22px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: border-color 250ms ease, color 250ms ease, background 250ms ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .reveal-btn:hover,
+    .reveal-btn:focus-visible {
+      border-color: var(--accent);
+      color: var(--ink);
+      background: rgba(107, 122, 143, 0.06);
+    }
+
+    .reveal-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .reveal-panel {
+      margin-top: 22px;
+      display: none;
+    }
+
+    .reveal-panel.show {
+      display: block;
+      animation: rise 600ms ease forwards;
+    }
+
+    .reveal-body {
+      font-size: 17px;
+      line-height: 1.8;
+      color: var(--ink);
+      white-space: pre-line;
+      margin-bottom: 22px;
+    }
+
+    .talk-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--ink);
+      color: var(--paper);
+      text-decoration: none;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13.5px;
+      letter-spacing: 0.03em;
+      padding: 14px 24px;
+      border-radius: 999px;
+      transition: opacity 200ms ease;
+    }
+
+    .talk-link:hover {
+      opacity: 0.85;
+    }
+
+    .talk-link:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    /* ---------- footer / player ---------- */
+    .foot {
+      margin-top: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .foot-note {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10.5px;
+      color: var(--ink-faint);
+      letter-spacing: 0.06em;
+    }
+
+    .player-btn {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      color: var(--ink-faint);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 200ms ease;
+    }
+
+    .player-btn:hover {
+      color: var(--ink-soft);
+    }
+
+    .player-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes breathe {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.25;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
+
+      .timer .sep {
+        animation: none;
+        opacity: 1;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .wrap {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="wrap" id="app"></div>
+
+  <script>
+    /* ============================================================
+       CONFIG — change only this block to configure the journal.
+       ============================================================ */
+    const siteConfig = {
+      title: "still here.",
+
+      recipient: "afifah",
+      sender: "kyankaw",
+
+      startTimestamp: "2026-08-25T17:51:00+07:00",
+
+      totalDays: 14,
+
+      contact: {
+        url: "",
+        label: "let's talk"
+      },
+
+      music: {
+        url: ""
+      }
+    };
+
+    /* ============================================================
+       DAILY CONTENT — one entry per day. Personalize freely.
+       Days 1–3 follow the brief's own examples. 4–13 are
+       placeholders in the same voice — replace with the real thing.
+       ============================================================ */
+    const dailyEntries = {
+
+  1: {
+    date: "august 25, 2026",
+
+    today: [
+      "☕ functioning",
+      "🎧 listening to music",
+      "💻 trying to keep myself busy",
+      "🙂 i'm okay. i think."
+    ],
+
+    journal: "today i almost texted you about something stupid that happened.\n\nthen i remembered you asked for some space.\n\nso i didn't.\n\nhonestly, i really wanted to.",
+
+    missYou: "today, i miss you because...\ni'm already used to telling you the smallest things about my day.",
+
+    status: {
+      sleep: "questionable",
+      productivity: "trying",
+      music: "necessary",
+      food: "consumed",
+      "missing you": "a lot"
+    },
+
+    little: {
+      date: "08.25",
+      text: "the first day of giving you space.\n\nalready harder than i thought it would be."
+    }
+  },
+
+
+  2: {
+    date: "august 26, 2026",
+
+    today: [
+      "☕ survived the morning",
+      "🎧 music on repeat",
+      "💻 getting things done",
+      "🙂 pretending i'm better at this than i am"
+    ],
+
+    journal: "i still miss talking to you.\n\nmore than i thought i would.\n\nthere were a few moments today where i instinctively wanted to reach for my phone and tell you something.\n\nthen i remembered.\n\nso i wrote it here instead.",
+
+    missYou: "today, i miss you because...\ni wanted to tell you how my day went.",
+
+    status: {
+      sleep: "not great",
+      productivity: "decent",
+      music: "on loop",
+      food: "consumed",
+      "missing you": "still a lot"
+    },
+
+    little: {
+      date: "08.26",
+      text: "finished something i've been working on.\n\nmy first thought was to tell you.\n\nthen i remembered i shouldn't."
+    }
+  },
+
+
+  3: {
+    date: "august 27, 2026",
+
+    today: "a little tired.\na little busy.\n\nstill thinking about you more than i'd like to admit.\n\nbut i'm trying.",
+
+    journal: "something reminded me of you today.\n\ni smiled at first.\n\nthen i missed you.\n\nfunny how those two things can happen almost at the same time.",
+
+    missYou: "today, i miss you because...\nsome songs still sound a little more like you.",
+
+    status: {
+      sleep: "getting there",
+      productivity: "okay",
+      music: "necessary",
+      food: "consumed",
+      "missing you": "quietly painful"
+    },
+
+    little: null
+  },
+
+
+  4: {
+    date: "august 28, 2026",
+
+    today: [
+      "☕ functioning",
+      "🏃 went outside for once",
+      "💻 doing my things",
+      "🙂 trying to have a normal day"
+    ],
+
+    journal: "quiet day.\n\nnothing much happened.\n\nwhich is probably good.\n\nbut somehow, i still found myself thinking about you between all the little things i was doing.",
+
+    missYou: "today, i miss you because...\ni found something dumb and immediately thought,\nyou'd probably make fun of this.",
+
+    status: {
+      sleep: "better",
+      productivity: "good",
+      music: "background",
+      food: "consumed",
+      "missing you": "a little too much"
+    },
+
+    little: {
+      date: "08.28",
+      text: "went somewhere today.\n\nalmost told you about it.\n\nstill almost."
+    }
+  },
+
+
+  5: {
+    date: "august 29, 2026",
+
+    today: [
+      "☕ functioning",
+      "💻 kept myself busy",
+      "🎧 music helped",
+      "🙂 trying"
+    ],
+
+    journal: "today was probably the hardest so far.\n\ni missed you in a way that made me want to ignore the whole point of this.\n\ni wanted to text you.\n\ni wanted to hear your voice.\n\ni wanted things to feel normal again.\n\nbut you asked for space.\n\nso i'm trying to love you enough to give it.",
+
+    missYou: "today, i miss you because...\ni just wanted to hear you say something random.",
+
+    status: {
+      sleep: "not great",
+      productivity: "forced",
+      music: "very necessary",
+      food: "eventually",
+      "missing you": "really bad"
+    },
+
+    little: {
+      date: "08.29",
+      text: "almost texted you tonight.\n\nmore than once."
+    }
+  },
+
+
+  6: {
+    date: "august 30, 2026",
+
+    today: [
+      "☕ functioning",
+      "📚 got lost in something for a while",
+      "💻 did what i had to do",
+      "🙂 a little better today"
+    ],
+
+    journal: "had a good day today.\n\nfor a few hours, i actually forgot about everything.\n\nthen something happened and you were the first person i wanted to tell.\n\nso much for forgetting.",
+
+    missYou: "today, i miss you because...\ni thought about texting you,\n\"guess what happened.\"\n\nthen i remembered.",
+
+    status: {
+      sleep: "fine",
+      productivity: "good",
+      music: "necessary",
+      food: "consumed",
+      "missing you": "still there"
+    },
+
+    little: {
+      date: "08.30",
+      text: "had a genuinely good moment today.\n\nwish you were there to hear about it."
+    }
+  },
+
+
+  7: {
+    date: "august 31, 2026",
+
+    today: "a full week now.\n\nstill here.\nstill doing my things.\n\nbut honestly,\ni still miss you every day.",
+
+    journal: "a week of not talking to you.\n\nthat's weird to write.\n\nbecause talking to you had become such a normal part of my days.\n\nnow i have all these little things i want to tell you,\nand nowhere to put them.\n\nwell...\nmaybe that's what this is for.",
+
+    missYou: "today, i miss you because...\ni wondered how your day went.\n\ni wonder that a lot.",
+
+    status: {
+      sleep: "okay",
+      productivity: "steady",
+      music: "necessary",
+      food: "consumed",
+      "missing you": "every day"
+    },
+
+    little: null
+  },
+
+
+  8: {
+    date: "september 01, 2026",
+
+    today: [
+      "☕ functioning",
+      "🎧 new playlist",
+      "💻 doing my things",
+      "🙂 somewhere between okay and missing you"
+    ],
+
+    journal: "new month.\n\nfelt like a small reset.\n\nbut i guess changing the date doesn't really change how i feel.\n\ni still think about you.\n\ni still wonder how you're doing.\n\ni still want to talk to you.",
+
+    missYou: "today, i miss you because...\ni saw the date change and wished i could tell you about it.",
+
+    status: {
+      sleep: "fine",
+      productivity: "okay",
+      music: "necessary",
+      food: "consumed",
+      "missing you": "yes"
+    },
+
+    little: {
+      date: "09.01",
+      text: "new month.\n\nsame person on my mind."
+    }
+  },
+
+
+  9: {
+    date: "september 02, 2026",
+
+    today: "slower day.\n\ni took some time for myself.\n\nbut my mind still somehow found its way back to you.",
+
+    journal: "i'm learning how to sit with not knowing.\n\nit's uncomfortable.\n\nbecause i don't know what you're thinking.\n\ni don't know how you're feeling.\n\ni don't know what you'll decide.\n\nand i really wish i could just ask you.",
+
+    missYou: "today, i miss you because...\ni heard a song and immediately wanted to send it to you.",
+
+    status: {
+      sleep: "not great",
+      productivity: "low-key",
+      music: "necessary",
+      food: "consumed",
+      "missing you": "a lot"
+    },
+
+    little: null
+  },
+
+
+  10: {
+    date: "september 03, 2026",
+
+    today: [
+      "☕ functioning",
+      "🧹 cleaned up a bit",
+      "💻 kept myself occupied",
+      "🙂 trying to be okay"
+    ],
+
+    journal: "tidied up my space today.\n\nit felt good to reset something small.\n\nmaybe that's what i'm trying to do with myself too.\n\nnot move on.\n\njust breathe.\n\nand give you the room you asked for.",
+
+    missYou: "today, i miss you because...\ni wanted to ask what you thought about something.",
+
+    status: {
+      sleep: "okay",
+      productivity: "good",
+      music: "background",
+      food: "consumed",
+      "missing you": "still"
+    },
+
+    little: {
+      date: "09.03",
+      text: "cleaned up my space today.\n\nfelt like tidying something inside too.\n\ndidn't work completely."
+    }
+  },
+
+
+  11: {
+    date: "september 04, 2026",
+
+    today: "busy day.\n\nthe good kind of busy.\n\nthe kind that gives me less time to think.",
+
+    journal: "days are starting to move a little faster now.\n\nmaybe that's good.\n\nbut whenever things get quiet,\ni still think about you.\n\napparently being busy doesn't make me miss you any less.",
+
+    missYou: "today, i miss you because...\ni almost sent you a photo without thinking.",
+
+    status: {
+      sleep: "fine",
+      productivity: "high",
+      music: "necessary",
+      food: "consumed",
+      "missing you": "yes"
+    },
+
+    little: null
+  },
+
+
+  12: {
+    date: "september 05, 2026",
+
+    today: [
+      "☕ functioning",
+      "🎧 listening to music",
+      "💻 doing my things",
+      "🙂 calmer today"
+    ],
+
+    journal: "calm day.\n\nno big thoughts.\n\njust a quiet reminder that i'm still here.\n\nnot waiting around with my life on pause.\n\njust carrying you somewhere in the background of it.",
+
+    missYou: "today, i miss you because...\nnothing specific happened.\n\ni just missed you.",
+
+    status: {
+      sleep: "good",
+      productivity: "steady",
+      music: "necessary",
+      food: "consumed",
+      "missing you": "quietly"
+    },
+
+    little: {
+      date: "09.05",
+      text: "nothing eventful today.\n\nand somehow,\ni still wished i could tell you about it."
+    }
+  },
+
+
+  13: {
+    date: "september 06, 2026",
+
+    today: "one more day until two weeks.\n\nstill okay.\nstill here.\n\nand honestly,\nstill missing you.",
+
+    journal: "almost at day fourteen.\n\npart of me wants tomorrow to come quickly.\n\nanother part of me doesn't.\n\nbecause i know that giving you space was never really about counting the days.\n\nit was about letting you have the time you needed.\n\nand even though i hate not knowing what comes next,\ni'm glad i respected that.",
+
+    missYou: "today, i miss you because...\ni hope wherever you are,\nyou feel a little lighter than you did two weeks ago.",
+
+    status: {
+      sleep: "okay",
+      productivity: "fine",
+      music: "necessary",
+      food: "consumed",
+      "missing you": "yes, always"
+    },
+
+    little: null
+  },
+
+
+  14: {
+    date: "september 07, 2026",
+
+    isEnding: true,
+
+    endingBody: "two weeks.\n\ni don't know what you're feeling right now.\n\ni don't know what your decision will be.\n\nand honestly,\ni don't think i should try to guess.\n\nthese two weeks weren't easy for me.\n\ni missed you.\n\na lot.\n\nthere were so many things i wanted to tell you,\nso many times i wanted to text you,\nand so many moments where i wished i could just hear your voice.\n\nbut you asked for space.\n\nso i tried to give you exactly that.\n\nnot because i stopped caring.\n\nactually,\nprobably because i care enough to let you have the time you asked for.\n\ni just hope these days gave you\nthe space and peace you needed.\n\nif you come back,\ni'll be here to listen.\n\nif you need more time,\ni'll understand.\n\nand whatever you decide,\nthank you for being honest with me.\n\ntake your time.",
+
+    endingStill: "still here.\n\nnot because you owe me anything.\n\nnot because i expect something from you.\n\njust because\ni still care.\n\nand honestly,\ni still miss you.",
+
+    revealBody: "hi.\n\nif you ended up here,\nmaybe you're ready to talk.\n\nyou don't have to have the perfect words.\n\nyou don't have to know exactly what to say.\n\nyou can just come talk to me.\n\ni'll listen."
+  }
+
+};
+
+    /* ============================================================
+       DATE / TIMER UTILITIES
+       ============================================================ */
+    function getCurrentDay(startTimestamp, totalDays) {
+      const start = new Date(startTimestamp);
+      const now = new Date();
+
+      const startMidnight = new Date(start.getFullYear(), start.getMonth(), start.getDate());
+      const nowMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+      const diffDays = Math.round((nowMidnight - startMidnight) / 86400000);
+      const day = diffDays + 1;
+
+      if (day < 1) return 1; // not started yet — show day 1 at 00:00:00
+      if (day > totalDays) return totalDays;
+      return day;
+    }
+
+    function getElapsedTime(startTimestamp) {
+      const start = new Date(startTimestamp).getTime();
+      const now = Date.now();
+      const ms = Math.max(0, now - start);
+
+      const totalSeconds = Math.floor(ms / 1000);
+      const hours = Math.floor(totalSeconds / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      return { hours, minutes, seconds, hasStarted: now >= start };
+    }
+
+    function pad(n) { return String(n).padStart(2, "0"); }
+
+    /* ============================================================
+       RENDER
+       ============================================================ */
+    const app = document.getElementById("app");
+    const currentDay = getCurrentDay(siteConfig.startTimestamp, siteConfig.totalDays);
+    const entry = dailyEntries[currentDay];
+
+    function todayBlock(entry) {
+      if (Array.isArray(entry.today)) {
+        return `<ul class="today-list">${entry.today.map(t => `<li>${t}</li>`).join("")}</ul>`;
+      }
+      return `<p class="today-free">${entry.today}</p>`;
+    }
+
+    function statusBlock(status) {
+      return `<div class="status-grid">${Object.entries(status).map(([k, v]) =>
+        `<div class="status-row"><span>${k}</span><span>${v}</span></div>`).join("")}</div>`;
+    }
+
+    function buildRegularPage(entry, day) {
+      return `
+    <section class="hero">
+<p class="eyebrow">for ${siteConfig.recipient}</p>
+
+<p class="day-label">
+  DAY ${pad(day)} / ${pad(siteConfig.totalDays)}
+</p>
+
+<h1 class="day-title" id="dayTitle"></h1>
+
+<div class="timer" id="timerDisplay">
+  00<span class="sep"> : </span>00<span class="sep"> : </span>00
+</div>
+
+<p class="timer-since">
+  since ${formatSince(siteConfig.startTimestamp)}
+</p>
+
+<p class="hero-line">
+  i'm giving you the space
+</p>
+
+<p class="hero-line warm">
+  you asked for.
+</p>
+
+<p class="hero-line" style="margin-top:14px;">
+  but i'm still here.
+</p>
+
+<p class="scroll-hint">
+  scroll slowly ↓
+</p>
+    </section>
+
+    <hr class="divider" />
+
+    <section class="card" data-reveal>
+      <p class="eyebrow">today</p>
+      <h2>${entry.date}</h2>
+      ${todayBlock(entry)}
+    </section>
+
+    <section class="card" data-reveal>
+      <h2>things i didn't text you</h2>
+      <p class="sub">little things i wanted to tell you,<br/>but decided to keep here instead.</p>
+      <p class="journal-text">${entry.journal}</p>
+    </section>
+
+    ${entry.missYou ? `
+    <section class="card" data-reveal>
+      <h2>today, i miss you because...</h2>
+      <p class="missyou-text">${entry.missYou}</p>
+    </section>` : ""}
+
+    <section class="card" data-reveal>
+      <p class="eyebrow">currently</p>
+      ${statusBlock(entry.status)}
+    </section>
+
+    ${entry.little ? `
+    <section class="card" data-reveal>
+      <h2>little things</h2>
+      <div class="little-item">
+        <p class="little-date">${entry.little.date}</p>
+        <p class="little-text">${entry.little.text}</p>
+      </div>
+    </section>` : ""}
+
+    ${footer()}
+  `;
+    }
+
+    function buildEndingPage(entry, day) {
+      return `
+    <section class="hero">
+      <p class="brand">${siteConfig.title}</p>
+      <p class="day-label">DAY ${pad(day)} / ${pad(siteConfig.totalDays)}</p>
+      <h1 class="day-title" id="dayTitle"></h1>
+      <div class="timer" id="timerDisplay">00<span class="sep"> : </span>00<span class="sep"> : </span>00</div>
+      <p class="timer-since">since ${formatSince(siteConfig.startTimestamp)}</p>
+    </section>
+
+    <hr class="divider" />
+
+    <section class="card ending" data-reveal>
+      <p class="ending-body">${entry.endingBody}</p>
+      <p class="ending-still">${entry.endingStill}</p>
+
+      <button class="reveal-btn" id="readyBtn" aria-expanded="false" aria-controls="readyPanel">
+        if you're ready →
+      </button>
+
+      <div class="reveal-panel" id="readyPanel">
+        <p class="reveal-body">${entry.revealBody}</p>
+        ${siteConfig.contact.url
+          ? `<a class="talk-link" href="${siteConfig.contact.url}">${siteConfig.contact.label}</a>`
+          : `<p class="foot-note">(add a contact link in siteConfig.contact.url)</p>`}
+      </div>
+    </section>
+
+    ${footer()}
+  `;
+    }
+
+    function formatSince(ts) {
+      const d = new Date(ts);
+      const months = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+      const hh = pad(d.getHours());
+      const mm = pad(d.getMinutes());
+      return `${months[d.getMonth()]} ${pad(d.getDate())}, ${d.getFullYear()} · ${hh}:${mm}`;
+    }
+
+    function footer() {
+
+      return `
+    <div class="foot">
+
+      <div>
+        <p class="foot-note">still and alwasy here.</p>
+        <p class="foot-note">— ${siteConfig.sender}</p>
+      </div>
+
+      ${siteConfig.music.url ? `
+        <button class="player-btn" id="musicBtn">
+          ♪ play
+        </button>
+      ` : ""}
+
+    </div>
+  `;
+    }
+
+    app.innerHTML = entry.isEnding ? buildEndingPage(entry, currentDay) : buildRegularPage(entry, currentDay);
+
+    // Day title (kept out of the template string above so future days stay simple)
+    document.getElementById("dayTitle").textContent = `DAY ${pad(currentDay)}`;
+
+    // Timer — recompute from real elapsed time every tick, no drift
+    function tickTimer() {
+      const { hours, minutes, seconds } = getElapsedTime(siteConfig.startTimestamp);
+      const el = document.getElementById("timerDisplay");
+      if (el) {
+        el.innerHTML = `${pad(hours)}<span class="sep"> : </span>${pad(minutes)}<span class="sep"> : </span>${pad(seconds)}`;
+      }
+    }
+    tickTimer();
+    setInterval(tickTimer, 1000);
+
+    // Reveal cards on scroll
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add("in");
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll("[data-reveal]").forEach(el => io.observe(el));
+
+    // Day 14 "if you're ready" reveal
+    const readyBtn = document.getElementById("readyBtn");
+    if (readyBtn) {
+      readyBtn.addEventListener("click", () => {
+        const panel = document.getElementById("readyPanel");
+        const isOpen = panel.classList.toggle("show");
+        readyBtn.setAttribute("aria-expanded", String(isOpen));
+        readyBtn.textContent = isOpen ? "if you're ready ↓" : "if you're ready →";
+      });
+    }
+
+    // Tiny, manual-only music player
+    const musicBtn = document.getElementById("musicBtn");
+    if (musicBtn && siteConfig.music.url) {
+      let audio = null;
+      let playing = false;
+      musicBtn.addEventListener("click", () => {
+        if (!audio) {
+          audio = new Audio(siteConfig.music.url);
+          audio.loop = true;
+        }
+        if (playing) { audio.pause(); musicBtn.textContent = "♪ play"; }
+        else { audio.play(); musicBtn.textContent = "♪ pause"; }
+        playing = !playing;
+      });
+    }
+  </script>
+</body>
+
+</html>
